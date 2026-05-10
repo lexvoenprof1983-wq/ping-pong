@@ -38,7 +38,8 @@ racket_right = Player("racket.png", 200, 620, 5, (50, 150))
 ball = GameSprite('tenis_ball.png',225,325,0,(50,50))
 font.init()
 my_font = font.SysFont("Arial", 35)
-win = my_font.render("Вы победили!", True, (255, 255, 0))
+win1 = my_font.render("Победил первы игрок", True, (255, 255, 0))
+win1 = my_font.render("Победил второй игрок", True, (255, 255, 0))
 speed_x, speed_y = 3,3
 while run:
     for e  in event.get():
@@ -57,5 +58,11 @@ while run:
             speed_y *= -1
         if sprite.collide_rect(racket_right,ball) or sprite.collide_rect(racket_left, ball):
             speed_x *= -1
+    if ball.rect.x < 0 :
+        finish = True
+        window.blit(win2,(18,350))
+    if ball.rect.x > 700 :
+        finish = True
+        window.blit(win1,(18,350))
     display.update() 
     clock.tick(60)
