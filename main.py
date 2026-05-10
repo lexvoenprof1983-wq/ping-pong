@@ -53,5 +53,9 @@ while run:
         ball.reset()
         ball.rect.x += speed_x
         ball.rect.y += speed_y
+        if ball.rect.y > 500 - ball.rect.height or ball.rect.y < 0 :
+            speed_y *= -1
+        if sprite.collide_rect(racket_right,ball) or sprite.collide_rect(racket_left, ball):
+            speed_x *= -1
     display.update() 
     clock.tick(60)
