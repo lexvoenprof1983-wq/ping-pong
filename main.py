@@ -35,11 +35,11 @@ finish = False
 
 racket_left = Player("racket.png", 200, 30, 5, (50, 150))
 racket_right = Player("racket.png", 200, 620, 5, (50, 150))
-
+ball = GameSprite('tenis_ball.png',225,325,0,(50,50))
 font.init()
 my_font = font.SysFont("Arial", 35)
 win = my_font.render("Вы победили!", True, (255, 255, 0))
-
+speed_x, speed_y = 3,3
 while run:
     for e  in event.get():
         if e.type == QUIT:
@@ -50,5 +50,8 @@ while run:
         racket_right.update_r()
         racket_left.reset()
         racket_right.reset()
+        ball.reset()
+        ball.rect.x += speed_x
+        ball.rect.y += speed_y
     display.update() 
     clock.tick(60)
